@@ -37,7 +37,12 @@ lemma seq_spec {n : ℕ} (hn : 2 ≤ n) :
   have hs' : n < sig n := by simpa [show 1 ≠ n by omega, Nat.add_comm] using hs
   have he : ∃ d : ℕ, d ∣ sig n ∧ ¬d ∣ n :=
     ⟨sig n, dvd_rfl, fun h => (not_le_of_gt hs') (Nat.le_of_dvd (by omega) h)⟩
-  simp only [a, dite_eq_left he]
+  have haeq : a n = Nat.find he := by
+    unfold a
+    split
+    · rfl
+    · contradiction
+  rw [haeq]
   exact ⟨Nat.find_spec he, fun d hd hn' => Nat.find_min' he ⟨hd, hn'⟩⟩
 
 lemma min_missing_prime_power {n a s : ℕ} (hn : n ≠ 0) (ha : a ≠ 0)
